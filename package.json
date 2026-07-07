@@ -1,0 +1,9 @@
+{
+  "name": "nifty-daily-signals",
+  "version": "1.0.0",
+  "description": "Nifty 50 daily technical + news signal dashboard. Informational only, not investment advice.",
+  "private": true,
+  "dependencies": {
+    "fast-xml-parser": "^4.3.6"
+  }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Nifty Signals</title>
+<meta name="description" content="Daily technical signals and news for Nifty 50 stocks. Informational only, not investment advice." />
+<meta name="theme-color" content="#ffffff" />
+<link rel="manifest" href="manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">₹</div>
+        <span class="brand-name">Nifty <strong>Signals</strong></span>
+      </div>
+      <div class="topbar-right">
+        <span id="lastUpdated" class="updated-label">Loading…</span>
+        <button id="refreshBtn" class="refresh-btn" aria-label="Refresh">↻</button>
+      </div>
+    </div>
+    <div id="indexChips" class="index-chips">
+      <div class="chip chip-skeleton"></div>
+      <div class="chip chip-skeleton"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="disclaimer">
+      Signals and news in plain language — <strong>not</strong> buy/sell recommendations.
+      Data is delayed; use this to research, not to outsource the decision.
+    </div>
+
+    <section class="section">
+      <h2>Market trends</h2>
+      <div class="tabs" id="trendTabs">
+        <button class="tab active" data-tab="signals">Active signals</button>
+        <button class="tab" data-tab="gainers">Gainers</button>
+        <button class="tab" data-tab="losers">Losers</button>
+        <button class="tab" data-tab="all">All 50</button>
+      </div>
+      <div id="stockList" class="stock-card-list">
+        <div class="row-skeleton"></div>
+        <div class="row-skeleton"></div>
+        <div class="row-skeleton"></div>
+        <div class="row-skeleton"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Market news</h2>
+      <p class="section-sub">Tagged to the sectors each headline most likely affects — context, not predictions.</p>
+      <div id="newsList" class="news-list"></div>
+    </section>
+
+    <footer class="footer">
+      Data: Yahoo Finance (delayed) and public RSS feeds, refreshed roughly every 30 minutes.
+      Not SEBI-registered investment advice. Do your own research.
+    </footer>
+  </main>
+
+  <div id="detailSheet" class="sheet-overlay hidden">
+    <div class="sheet" id="sheetInner">
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="app.js"></script>
+</body>
+</html>
